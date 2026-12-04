@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crownloop Lead Response Demo — Apex Plumbing &amp; HVAC</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <img class="logo" src="assets/crownloop-logo.jpg" alt="Crownloop logo">
+  <div>
+    <h1>Crownloop Lead Response Demo</h1>
+    <p class="sub">Apex Plumbing &amp; HVAC, Atlanta — fictional demo business. No real calls, no real SMS. Everything is simulated in your browser.</p>
+  </div>
+  <div class="stat">
+    <span class="stat-label">First-reply time</span>
+    <span class="stat-value" id="firstReplyStat">—</span>
+  </div>
+</header>
+
+<section class="governance" aria-label="Automation governance">
+  <strong>Automatic</strong> — logging, summaries, reminders.
+  <strong>You approve</strong> — replies to new leads.
+  <strong>You decide</strong> — pricing, commitments, anything legal.
+  <button id="pauseBtn" type="button" aria-pressed="false">Pause automation</button>
+  <span id="pauseState" class="pause-state">Automation on</span>
+</section>
+
+<main>
+  <section class="panel" aria-label="Simulate a missed call">
+    <h2>Missed call? Watch the text-back.</h2>
+    <p>Click a button. The call is logged instantly and the text-back goes out in seconds — that speed is the product.</p>
+    <div class="buttons">
+      <button id="marcusBtn" type="button">Simulate missed call — Marcus, water-heater quote</button>
+      <button id="deniseBtn" type="button">Simulate missed call — Denise, AC repair</button>
+    </div>
+    <p id="approvalBox" class="approval hidden">
+      Automation is paused. This reply is waiting for the owner:
+      <button id="approveBtn" type="button">Approve &amp; send text-back</button>
+    </p>
+  </section>
+
+  <section class="panel" aria-label="Call log and messages">
+    <h2>Call log &amp; messages</h2>
+    <ol id="callLog" class="log"></ol>
+    <div id="chat" class="chat" aria-live="polite"></div>
+  </section>
+
+  <section class="panel" aria-label="Timeline">
+    <h2>What happens next — automatically</h2>
+    <ol id="timeline" class="timeline">
+      <li>Missed call logged</li>
+      <li>Text-back sent</li>
+      <li>Follow-up scheduled</li>
+      <li>Booking reminder</li>
+    </ol>
+    <p class="note">Follow-up and booking reminder are scheduled the moment the lead replies YES. Nothing is booked without the owner.</p>
+  </section>
+
+  <section class="panel" aria-label="Weekly owner report">
+    <h2>This week's owner report</h2>
+    <dl class="report">
+      <div><dt>Missed calls</dt><dd id="repCalls">0</dd></div>
+      <div><dt>Texted back in under 10s</dt><dd id="repFast">0</dd></div>
+      <div><dt>Leads who replied YES</dt><dd id="repYes">0</dd></div>
+      <div><dt>Bookings held</dt><dd id="repBooked">0</dd></div>
+    </dl>
+    <p class="note">This is the retainer in one screen: the owner sees every missed call, every reply, and every booking — weekly, without chasing it.</p>
+  </section>
+</main>
+
+<footer>
+  <p>Built for Kiroween 2026 — Frankenstein category. Demo data only: Marcus 678-555-0142 and Denise 404-555-0187 are fictional.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
