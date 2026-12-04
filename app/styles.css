@@ -23,6 +23,8 @@ body { margin: 0; font-family: Georgia, "Times New Roman", serif; background: va
 .governance strong { color: var(--navy); }
 button { font-family: inherit; font-size: 1rem; padding: 10px 16px; border-radius: 6px; border: 1px solid var(--navy); background: var(--navy); color: var(--cream); cursor: pointer; }
 button:hover { background: var(--navy-deep); }
+.btn-reset { background: transparent; color: var(--navy); }
+.btn-reset:hover { background: #f7f3eb; }
 #pauseBtn { background: #fff; color: var(--navy); }
 .pause-state { color: var(--good); font-weight: bold; }
 .pause-state.paused { color: #a33; }
