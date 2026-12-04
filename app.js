@@ -105,6 +105,43 @@
   document.getElementById("marcusBtn").addEventListener("click", function () { simulateMissedCall("marcus"); });
   document.getElementById("deniseBtn").addEventListener("click", function () { simulateMissedCall("denise"); });
 
+  function resetDemo() {
+    // Clear dynamic state
+    state.paused = false;
+    state.pendingLead = null;
+    state.calls = 0;
+    state.fast = 0;
+    state.yes = 0;
+    state.booked = 0;
+
+    // Clear call log
+    callLog.innerHTML = "";
+
+    // Clear chat bubbles
+    chat.innerHTML = "";
+
+    // Reset timeline — remove 'done' from every step
+    var timelineItems = timeline.getElementsByTagName("li");
+    for (var i = 0; i < timelineItems.length; i++) {
+      timelineItems[i].classList.remove("done");
+    }
+
+    // Reset weekly report numbers
+    updateReport();
+
+    // Reset first-reply stat
+    firstReplyStat.textContent = "—";
+
+    // Hide approval box and restore automation controls
+    approvalBox.classList.add("hidden");
+    pauseBtn.setAttribute("aria-pressed", "false");
+    pauseBtn.textContent = "Pause automation";
+    pauseState.textContent = "Automation on";
+    pauseState.classList.remove("paused");
+  }
+
+  document.getElementById("resetBtn").addEventListener("click", resetDemo);
+
   approveBtn.addEventListener("click", function () {
     if (!state.pendingLead) return;
     var pending = state.pendingLead;
